@@ -1,7 +1,7 @@
 name: Оновити наявність
 on:
   schedule:
-    - cron: '47 * * * *'
+    - cron: '11,41 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
