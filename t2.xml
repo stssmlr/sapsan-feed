@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2027-01-01 15:20"><shop><name>SAPSAN</name><currencies><currency id="UAH" rate="1"/></currencies><categories><category id="100">DeerHunter</category></categories><offers>
+<offer id="61365-L" available="" group_id="61365"><price>2965</price><currencyId>UAH</currencyId><categoryId>100</categoryId><vendorCode>61365</vendorCode><quantity_in_stock>0</quantity_in_stock><name>Комплект термобілизни жіночий осінньо-зимовий DeerHunter Lady Performance Underwear (350 Forest night)</name></offer>
+<offer id="56108" available="" group_id="56106"><price>1479</price><currencyId>UAH</currencyId><categoryId>100</categoryId><vendorCode>56108</vendorCode><quantity_in_stock>0</quantity_in_stock><name>Поло чоловіче DeerHunter Redding Polo Shirt (378 Bark green)</name></offer>
+<offer id="70107" available="" group_id="70106"><price>4860</price><currencyId>UAH</currencyId><categoryId>100</categoryId><vendorCode>70107</vendorCode><quantity_in_stock>0</quantity_in_stock><name>Светр чоловічий зимовий DeerHunter Sheffield Knit with zip neck (Cypress)</name></offer>
+<offer id="63743" available="" group_id="70108"><price>4860</price><currencyId>UAH</currencyId><categoryId>100</categoryId><vendorCode>63743</vendorCode><quantity_in_stock>0</quantity_in_stock><name>Светр чоловічий зимовий DeerHunter Sheffield Knit with zip neck (383 Dark Elm)</name></offer>
+</offers></shop></yml_catalog>
