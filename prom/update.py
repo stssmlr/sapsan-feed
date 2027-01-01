@@ -59,10 +59,37 @@ def previous():
     return old
 
 
+def old_cards(cards, live, wrong, n):
+    """Картки, створені вручну до цього файлу. Prom упізнає їх за id. Фото, опис, категорію й українську
+    назву не передаємо, тоді Prom лишає свої. Ключові слова й характеристики передавати треба всі: відсутні він стирає."""
+    offers = []
+    for m, (rows, _) in zip(cards, live):
+        fallback = next((p for _, p, _ in rows.values() if p > 0), 0) or m['price']
+        for k, (c, z, i) in enumerate(m['sizes']):
+            _, price, qty = rows.get(c, (z, 0, 0))
+            if c in wrong and qty == wrong[c]:
+                qty = 0
+            n['all'] += 1
+            n['found'] += c in rows
+            n['available'] += qty > 0
+            params = m['params'] + ([[m['size_param'], z]] if m['size_param'] else [])
+            group = f' group_id="{m["sizes"][0][0]}"' if len(m['sizes']) > 1 else ''
+            offers.append(
+                f'<offer id="{i}" available="{"true" if qty > 0 else ""}" selling_type="r"{group}>'
+                f'<price>{price or fallback:g}</price><currencyId>UAH</currencyId>'
+                + ('<vendor>Deerhunter</vendor>' if m['vendor'] else '') + f'<vendorCode>{c}</vendorCode>'
+                + (f'<country>{esc(m["country"])}</country>' if m['country'] else '')
+                + f'<quantity_in_stock>{qty}</quantity_in_stock><name>{esc(m["name"] + (" " + z if k and z else ""))}</name>'
+                f'<keywords>{esc(m["kwru"])}</keywords>' + (f'<keywords_ua>{esc(m["kw"])}</keywords_ua>' if m['kw'] else '')
+                + ''.join(f'<param name="{esc(a)}">{esc(b)}</param>' for a, b in params) + '</offer>')
+    return offers
+
+
 def main():
     models = json.load(open('prom/models.json', encoding='utf-8'))
+    cards = json.load(open('prom/old_cards.json', encoding='utf-8'))
     with ThreadPoolExecutor(4) as pool:
-        live = list(pool.map(lambda m: site(product(m['id'])), models))
+        live = list(pool.map(lambda m: site(product(m['id'])), models + cards))
     wrong, old_file = sold_in_1c(), previous()
     groups, offers, n = {}, [], {'all': 0, 'found': 0, 'available': 0}
     for m, (rows, old) in zip(models, live):
@@ -94,7 +121,8 @@ def main():
                 f'<keywords>{esc(m["kwru"])}</keywords><keywords_ua>{esc(m["kw"])}</keywords_ua>'
                 f'<param name="Розмір">{esc(z)}</param>'
                 + ''.join(f'<param name="{esc(k)}">{esc(v)}</param>' for k, v in m['params']) + '</offer>')
-    print(f'Моделей {len(models)}, розмірів {n["all"]}, знайдено {n["found"]}, у наявності {n["available"]}')
+    offers += old_cards(cards, live[len(models):], wrong, n)  # лише в кінці файлу: previous() читає його по порядку
+    print(f'Моделей {len(models) + len(cards)}, розмірів {n["all"]}, знайдено {n["found"]}, у наявності {n["available"]}')
     if n['found'] < n['all'] * MIN_FOUND or n['available'] < n['all'] * MIN_AVAILABLE:
         sys.exit('Забагато товарів зникло, схоже на збій. Файл не змінено.')
     now = datetime.now(ZoneInfo('Europe/Kyiv')).strftime('%Y-%m-%d %H:%M')
