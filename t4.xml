@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2027-01-01 15:40"><shop><name>SAPSAN</name><currencies><currency id="UAH" rate="1"/></currencies><categories><category id="100">DeerHunter</category></categories><offers>
+<offer id="56216" available="" selling_type="r"><price>427</price><currencyId>UAH</currencyId><vendorCode>56216</vendorCode><quantity_in_stock>0</quantity_in_stock><name>Шапка DeerHunter Embossed logo Hat</name></offer>
+</offers></shop></yml_catalog>
